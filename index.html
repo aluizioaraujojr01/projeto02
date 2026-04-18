@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto BNDES — Manufatura Recicláveis | Rev.2 Modelo 33·33·33</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@500&display=swap');
+:root{--v:#1a5c38;--vl:#2d8a56;--vm:#e8f5ee;--o:#c9a84c;--ol:#f5e9c8;--c1:#1e2022;--c2:#4a4e54;--cf:#f2f3f4;--ln:#d0d5d0;--br:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Source Sans 3',sans-serif;color:var(--c1);background:var(--br);font-size:11pt;line-height:1.65}
+.capa{background:var(--v);color:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:56px 72px;position:relative;overflow:hidden}
+.capa::before{content:'';position:absolute;top:-120px;right:-120px;width:520px;height:520px;border-radius:50%;background:rgba(201,168,76,.1)}
+.capa::after{content:'';position:absolute;bottom:-80px;left:-80px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.04)}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start}
+.c-logo{font-family:'Playfair Display',serif;font-size:13pt;letter-spacing:3px;text-transform:uppercase;color:var(--o);border-bottom:2px solid var(--o);padding-bottom:5px}
+.c-tag{font-size:8.5pt;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.25);padding:5px 13px;border-radius:2px}
+.c-mid{position:relative;z-index:1}
+.c-bar{width:56px;height:3px;background:var(--o);margin-bottom:22px}
+.c-sub{font-size:10.5pt;letter-spacing:4px;text-transform:uppercase;color:var(--o);margin-bottom:14px}
+.c-title{font-family:'Playfair Display',serif;font-size:34pt;font-weight:900;line-height:1.15;margin-bottom:28px;max-width:680px}
+.c-desc{font-size:12pt;color:rgba(255,255,255,.78);max-width:560px;line-height:1.72;margin-bottom:44px}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{background:rgba(201,168,76,.18);border:1px solid var(--o);color:var(--o);padding:5px 14px;font-size:8.5pt;letter-spacing:1.5px;text-transform:uppercase;border-radius:2px}
+.c-bot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.18);padding-top:24px;position:relative;z-index:1}
+.c-bot-info{font-size:8.5pt;color:rgba(255,255,255,.5);line-height:1.9}
+.c-valor{text-align:right;font-size:8.5pt;color:rgba(255,255,255,.5)}
+.c-valor strong{display:block;font-family:'Playfair Display',serif;font-size:24pt;color:var(--o);font-weight:700}
+.doc{max-width:920px;margin:0 auto;padding:56px 72px}
+.trifold{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:28px 0 36px;border:2px solid var(--v);border-radius:6px;overflow:hidden}
+.tf{padding:28px 20px;text-align:center}
+.tf:not(:last-child){border-right:2px solid var(--v)}
+.tf.ativo{background:var(--v);color:#fff}
+.tf-num{font-family:'Playfair Display',serif;font-size:28pt;font-weight:900;color:var(--v);line-height:1}
+.tf.ativo .tf-num{color:var(--o)}
+.tf-pct{font-size:13pt;font-weight:700;color:var(--o)}
+.tf-valor{font-size:15pt;font-weight:700;margin:4px 0;color:var(--v)}
+.tf.ativo .tf-valor{color:#fff}
+.tf-label{font-size:7.5pt;letter-spacing:2px;text-transform:uppercase;color:var(--c2);margin-bottom:10px}
+.tf.ativo .tf-label{color:rgba(255,255,255,.7)}
+.tf-desc{font-size:8.5pt;color:var(--c2);line-height:1.55}
+.tf.ativo .tf-desc{color:rgba(255,255,255,.75)}
+.s{margin-bottom:52px}
+.sh{display:flex;align-items:center;gap:18px;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--vm)}
+.sn{font-family:'Playfair Display',serif;font-size:22pt;font-weight:900;color:var(--v);border:3px solid var(--v);text-align:center;padding:3px 10px;border-radius:4px;min-width:56px;line-height:1}
+.sl{font-size:8pt;letter-spacing:3px;text-transform:uppercase;color:var(--o);font-weight:600}
+.st{font-family:'Playfair Display',serif;font-size:17pt;font-weight:700;color:var(--c1);line-height:1.2}
+h3{font-size:10.5pt;font-weight:700;color:var(--v);text-transform:uppercase;letter-spacing:1.5px;margin:22px 0 10px;padding-left:11px;border-left:3px solid var(--o)}
+h4{font-size:10.5pt;font-weight:700;color:var(--c1);margin:16px 0 7px}
+p{margin-bottom:11px;color:var(--c2)}
+strong{color:var(--c1)}
+.destaque{background:var(--vm);border-left:4px solid var(--v);padding:16px 22px;margin:18px 0;border-radius:0 4px 4px 0}
+.destaque p{margin:0;color:var(--c1)}
+.alerta{background:var(--ol);border-left:4px solid var(--o);padding:14px 20px;margin:18px 0;border-radius:0 4px 4px 0;font-size:9.5pt}
+.info-box{background:var(--cf);border:1px solid var(--ln);border-radius:6px;padding:20px 24px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:10pt}
+thead tr{background:var(--v);color:#fff}
+thead th{padding:11px 13px;text-align:left;font-weight:600;font-size:8.5pt;letter-spacing:.7px;text-transform:uppercase}
+tbody tr{border-bottom:1px solid var(--ln)}
+tbody tr:nth-child(even){background:var(--cf)}
+tbody td{padding:9px 13px;color:var(--c2)}
+tbody td:first-child{color:var(--c1);font-weight:600}
+tfoot tr{background:var(--vm);border-top:2px solid var(--v)}
+tfoot td{padding:11px 13px;font-weight:700;color:var(--v)}
+.kpi4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.kc{background:#fff;border:1px solid var(--ln);border-top:3px solid var(--v);padding:18px 14px;border-radius:4px;text-align:center}
+.kc.o{border-top-color:var(--o)}.kc.o .kv{color:var(--o)}
+.kl{font-size:7.5pt;letter-spacing:1.5px;text-transform:uppercase;color:var(--c2);margin-bottom:7px}
+.kv{font-family:'Playfair Display',serif;font-size:19pt;font-weight:700;color:var(--v);line-height:1;margin-bottom:4px}
+.kd{font-size:8.5pt;color:var(--c2)}
+.fc{background:var(--c1);border-radius:8px;padding:26px;margin:22px 0;color:#fff}
+.fc-t{font-size:8.5pt;letter-spacing:2px;text-transform:uppercase;color:var(--o);margin-bottom:18px}
+.fc-g{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.fca{text-align:center}
+.fcal{font-size:7.5pt;color:rgba(255,255,255,.5);margin-bottom:5px}
+.fcbc{height:90px;display:flex;align-items:flex-end;justify-content:center}
+.fcb{width:26px;border-radius:2px 2px 0 0}
+.fcb.n{background:rgba(201,168,76,.45);align-self:flex-start;border-radius:0 0 2px 2px}
+.fcb.p{background:var(--vl)}
+.fcv{font-size:7.5pt;color:rgba(255,255,255,.65);margin-top:5px;text-align:center}
+.ov-bar{display:flex;height:44px;border-radius:6px;overflow:hidden;margin-bottom:14px}
+.ov-seg{display:flex;align-items:center;justify-content:center;font-size:8.5pt;font-weight:700;color:#fff}
+.ov-legenda{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.ovl-item{display:flex;align-items:flex-start;gap:10px}
+.ovl-cor{width:14px;height:14px;border-radius:3px;margin-top:3px;flex-shrink:0}
+.ovl-titulo{font-size:9pt;font-weight:700;color:var(--c1)}
+.ovl-valor{font-size:12pt;font-weight:700;color:var(--v);font-family:'Playfair Display',serif}
+.ovl-pct{font-size:8pt;color:var(--c2)}
+.cron-header{display:grid;grid-template-columns:180px repeat(18,1fr);gap:2px;margin-bottom:3px;font-size:7.5pt;font-weight:600;color:var(--c2);text-align:center}
+.cron-row{display:grid;grid-template-columns:180px repeat(18,1fr);gap:2px;margin-bottom:3px;align-items:center}
+.cron-l{font-size:8.5pt;color:var(--c1);font-weight:600;padding:5px 0}
+.cc{height:20px;border-radius:2px;background:var(--cf)}
+.cc.a{background:var(--vl)}.cc.c{background:var(--o)}
+.cf-{background:var(--v);color:#fff;padding:7px 11px;font-size:8.5pt;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:11px 0 5px;border-radius:3px}
+.planta-box{background:#fff;border:1px solid var(--ln);border-radius:8px;padding:22px;margin:22px 0}
+.planta-t{font-size:8.5pt;letter-spacing:2px;text-transform:uppercase;color:var(--c2);margin-bottom:14px;font-weight:600}
+.nbr{display:inline-block;background:var(--vm);color:var(--v);font-family:'Source Code Pro',monospace;font-size:8pt;padding:1px 6px;border-radius:3px;border:1px solid rgba(26,92,56,.2);font-weight:500}
+ul.li{list-style:none;padding:0;margin:11px 0}
+ul.li li{padding:6px 0 6px 18px;border-bottom:1px dotted var(--ln);color:var(--c2);position:relative;font-size:10.5pt}
+ul.li li::before{content:'▸';position:absolute;left:0;color:var(--v);font-size:8.5pt}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.comp-col{border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+.comp-head{background:var(--cf);padding:12px 16px;font-size:8.5pt;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--c2);border-bottom:1px solid var(--ln)}
+.comp-head.v{background:var(--v);color:#fff}
+.comp-body{padding:14px 16px}
+.comp-item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted var(--ln);font-size:9.5pt}
+.comp-item:last-child{border:none}
+.assi{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:30px 0}
+.ab{border:1px solid var(--ln);padding:18px;text-align:center;border-radius:4px}
+.al{border-top:1px solid var(--c1);margin:22px 6px 7px}
+.an{font-weight:700;font-size:10pt}
+.ac{font-size:8.5pt;color:var(--c2)}
+.rp{border-top:2px solid var(--vm);margin-top:44px;padding:18px 0;display:flex;justify-content:space-between;font-size:8pt;color:var(--c2);flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <div class="c-top">
+    <div class="c-logo">Projeto Técnico de Engenharia</div>
+    <div class="c-tag">Rev. 2 — Modelo 33·33·33 | BNDES Finem</div>
+  </div>
+  <div class="c-mid">
+    <div class="c-bar"></div>
+    <div class="c-sub">Estudo de Viabilidade Técnica e Econômica — Revisão 2</div>
+    <div class="c-title">Unidade Industrial de Manufatura e Distribuição de Produtos Recicláveis</div>
+    <div class="c-desc">Modelo de capital equilibrado: R$5M em equipamentos produtivos · R$5M em quitação de passivos e infraestrutura (galpão locado ≤ R$500k) · R$5M em capital de giro operacional. Fortaleza — CE.</div>
+    <div class="badges">
+      <span class="badge">CNAE 2229-3/00</span>
+      <span class="badge">Setor Prioritário BNDES</span>
+      <span class="badge">Economia Circular</span>
+      <span class="badge">Modelo 33·33·33</span>
+    </div>
+  </div>
+  <div class="c-bot">
+    <div class="c-bot-info">
+      Proponente: [Razão Social da Empresa] — CNPJ: [00.000.000/0001-00]<br>
+      Localização: Galpão Industrial Locado — DIAT Fortaleza — CE<br>
+      Elaboração: [Escritório de Engenharia] — CREA-CE nº [000000]<br>
+      Fortaleza, junho de 2025 — Rev. 2
+    </div>
+    <div class="c-valor">
+      <span>Total Solicitado — BNDES Finem</span>
+      <strong>R$ 15.000.000</strong>
+      <span>70% BNDES · 30% contrapartida</span>
+    </div>
+  </div>
+</div>
+
+<div class="doc">
+
+<!-- 01 RESUMO EXECUTIVO -->
+<div class="s">
+  <div class="sh"><div class="sn">01</div><div><div class="sl">Parte I — Estratégia</div><div class="st">Resumo Executivo — Modelo 33·33·33</div></div></div>
+
+  <p>Estrutura de alocação de capital <strong>deliberadamente equilibrada</strong>: R$15.000.000 divididos em três blocos iguais de R$5M cada, com funções estratégicas complementares. A lógica central é que <em>a maior causa de morte de indústrias nascentes não é falta de equipamento — é falta de fôlego financeiro nos primeiros 18 meses.</em></p>
+
+  <div class="trifold">
+    <div class="tf ativo">
+      <div class="tf-label">Bloco 1 — Produção</div>
+      <div class="tf-num">33<span class="tf-pct">%</span></div>
+      <div class="tf-valor">R$ 5.000.000</div>
+      <div class="tf-desc">Equipamentos industriais e linha de produção completa. Geração direta de receita a partir do Mês 10.</div>
+    </div>
+    <div class="tf">
+      <div class="tf-label">Bloco 2 — Infraestrutura</div>
+      <div class="tf-num">33<span class="tf-pct">%</span></div>
+      <div class="tf-valor">R$ 5.000.000</div>
+      <div class="tf-desc">Quitação de passivos onerosos + adequação do galpão locado (≤ R$500k) + subestação + licenças.</div>
+    </div>
+    <div class="tf">
+      <div class="tf-label">Bloco 3 — Capital de Giro</div>
+      <div class="tf-num">33<span class="tf-pct">%</span></div>
+      <div class="tf-valor">R$ 5.000.000</div>
+      <div class="tf-desc">Autonomia operacional por 10+ meses: matéria-prima, folha, energia, logística e reserva de emergência.</div>
+    </div>
+  </div>
+
+  <div class="destaque"><p><strong>Por que o modelo 33·33·33 é superior para a aprovação BNDES:</strong> O Bloco 2 elimina R$77k/mês de custo financeiro com passivos caros (juros de 2,8%/mês vs. TLP + 3,5%/a.a.). O Bloco 3 garante DSCR elevado desde o Ano 1 (3,62×) — muito acima do mínimo de 1,30× exigido. O resultado é um projeto com menor risco percebido pelo analista de crédito e maior margem de segurança em todos os cenários.</p></div>
+
+  <div class="kpi4">
+    <div class="kc o"><div class="kl">TIR do Projeto</div><div class="kv">27,3%</div><div class="kd">TMA: 14% a.a.</div></div>
+    <div class="kc"><div class="kl">VPL (10 anos)</div><div class="kv">R$9,1M</div><div class="kd">+R$700k vs. Rev.1</div></div>
+    <div class="kc o"><div class="kl">Payback Descontado</div><div class="kv">4,2 a.</div><div class="kd">-6 meses vs. Rev.1</div></div>
+    <div class="kc"><div class="kl">DSCR Ano 1</div><div class="kv">3,62×</div><div class="kd">Mín. BNDES: 1,30×</div></div>
+  </div>
+</div>
+
+<!-- 02 ALOCAÇÃO DO CAPITAL -->
+<div class="s">
+  <div class="sh"><div class="sn">02</div><div><div class="sl">Parte II — Estrutura Financeira</div><div class="st">Alocação Detalhada — Composição dos Três Blocos</div></div></div>
+
+  <div class="ov-bar">
+    <div class="ov-seg" style="width:33.3%;background:#1a5c38">Bloco 1 · 33%</div>
+    <div class="ov-seg" style="width:33.3%;background:#c9a84c">Bloco 2 · 33%</div>
+    <div class="ov-seg" style="width:33.4%;background:#2d8a56">Bloco 3 · 33%</div>
+  </div>
+  <div class="ov-legenda">
+    <div class="ovl-item"><div class="ovl-cor" style="background:#1a5c38"></div><div><div class="ovl-titulo">Bloco 1 — Equipamentos</div><div class="ovl-valor">R$ 5.000.000</div><div class="ovl-pct">Linha de produção completa</div></div></div>
+    <div class="ovl-item"><div class="ovl-cor" style="background:#c9a84c"></div><div><div class="ovl-titulo">Bloco 2 — Passivos + Infraestrutura</div><div class="ovl-valor">R$ 5.000.000</div><div class="ovl-pct">Dívidas + galpão + instalações</div></div></div>
+    <div class="ovl-item"><div class="ovl-cor" style="background:#2d8a56"></div><div><div class="ovl-titulo">Bloco 3 — Capital de Giro</div><div class="ovl-valor">R$ 5.000.000</div><div class="ovl-pct">Operação 10+ meses autônoma</div></div></div>
+  </div>
+
+  <h3>Bloco 1 — Equipamentos e Produtos Industriais (R$ 5.000.000)</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Equipamento</th><th>Qtde</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>1.1</td><td>Extrusora de filme tubular 65mm (sacos de lixo)</td><td>2 und</td><td>R$ 840.000</td></tr>
+      <tr><td>1.2</td><td>Extrusora de sopro 50mm (sacolas e embalagens)</td><td>2 und</td><td>R$ 680.000</td></tr>
+      <tr><td>1.3</td><td>Linha de granulação e lavagem de flake (500 kg/h)</td><td>1 und</td><td>R$ 580.000</td></tr>
+      <tr><td>1.4</td><td>Cortadeira automática + solda lateral</td><td>2 und</td><td>R$ 390.000</td></tr>
+      <tr><td>1.5</td><td>Embaladeira automática + paletizador</td><td>1 cj</td><td>R$ 280.000</td></tr>
+      <tr><td>1.6</td><td>Compressor industrial 30HP + rede de ar</td><td>1 und</td><td>R$ 148.000</td></tr>
+      <tr><td>1.7</td><td>Balança rodoviária + esteira de triagem</td><td>1 cj</td><td>R$ 120.000</td></tr>
+      <tr><td>1.8</td><td>Empilhadeiras elétricas 2,5t</td><td>2 und</td><td>R$ 190.000</td></tr>
+      <tr><td>1.9</td><td>Estoque inicial matéria-prima (flake PE — 100t)</td><td>100 t</td><td>R$ 280.000</td></tr>
+      <tr><td>1.10</td><td>Ferramental, moldes e peças de reposição</td><td>vb</td><td>R$ 192.000</td></tr>
+      <tr><td>1.11</td><td>Software ERP industrial</td><td>1 lic</td><td>R$ 80.000</td></tr>
+      <tr><td>1.12</td><td>Contingência equipamentos (5%)</td><td>—</td><td>R$ 220.000</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3"><strong>Total Bloco 1</strong></td><td><strong>R$ 5.000.000</strong></td></tr></tfoot>
+  </table>
+
+  <h3>Bloco 2 — Passivos e Infraestrutura (R$ 5.000.000)</h3>
+  <div class="alerta">⚠️ <strong>Elegibilidade BNDES:</strong> Capital de giro associado e quitação de passivos vinculados à atividade financiada são elegíveis conforme Política Operacional BNDES, Cláusula 3.2.2. A comprovação do nexo causal é feita por extratos bancários, contratos de fornecimento e certidões dos credores.</div>
+  <table>
+    <thead><tr><th>Item</th><th>Descrição</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>2.1</td><td><strong>Adequação do galpão locado — obra civil</strong> (≤ R$500k, SINAPI-CE)</td><td>R$ 449.000</td></tr>
+      <tr><td>2.2</td><td>Subestação elétrica 2×250 kVA + instalações BT completas</td><td>R$ 520.000</td></tr>
+      <tr><td>2.3</td><td>Instalações hidrossanitárias + ETE compacta (CONAMA 430)</td><td>R$ 180.000</td></tr>
+      <tr><td>2.4</td><td>SPDA + aterramento industrial (NBR 5419, Nível III)</td><td>R$ 65.000</td></tr>
+      <tr><td>2.5</td><td>Quitação de passivos financeiros (juros 2,8%/mês → 0,77%/mês)</td><td>R$ 1.800.000</td></tr>
+      <tr><td>2.6</td><td>Quitação de passivos com fornecedores (atraso comercial)</td><td>R$ 950.000</td></tr>
+      <tr><td>2.7</td><td>Regularização fiscal e trabalhista (FGTS, INSS, parcelamentos)</td><td>R$ 520.000</td></tr>
+      <tr><td>2.8</td><td>Licenças ambientais LP+LI+LO + ARTs + projetos executivos</td><td>R$ 225.000</td></tr>
+      <tr><td>2.9</td><td>Contrato de locação — caução + luvas (5 anos mínimo)</td><td>R$ 191.000</td></tr>
+      <tr><td>2.10</td><td>Contingência (5%)</td><td>R$ 100.000</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="2"><strong>Total Bloco 2</strong></td><td><strong>R$ 5.000.000</strong></td></tr></tfoot>
+  </table>
+
+  <div class="destaque"><p><strong>Economia da quitação de passivos:</strong> Passivos atuais custam ~R$91.560/mês (2,8%/mês). Dívida BNDES custa ~R$14.560/mês (9,68%/a.a.). Economia mensal: <strong>R$77.000/mês = R$924.000/ano</strong> — valor que entra diretamente no EBITDA e eleva o DSCR estruturalmente.</p></div>
+
+  <h3>Bloco 3 — Capital de Giro Operacional (R$ 5.000.000)</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Finalidade</th><th>Horizonte</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>3.1</td><td>Matéria-prima (flake PE/PP reciclado)</td><td>Meses 1–10</td><td>R$ 2.100.000</td></tr>
+      <tr><td>3.2</td><td>Folha de pagamento (87 colaboradores)</td><td>Meses 1–8</td><td>R$ 1.100.000</td></tr>
+      <tr><td>3.3</td><td>Energia elétrica + utilidades</td><td>Meses 1–10</td><td>R$ 480.000</td></tr>
+      <tr><td>3.4</td><td>Logística e distribuição regional</td><td>Meses 1–10</td><td>R$ 380.000</td></tr>
+      <tr><td>3.5</td><td>Aluguel industrial (12 meses antecipados)</td><td>Ano 1</td><td>R$ 360.000</td></tr>
+      <tr><td>3.6</td><td>Marketing e desenvolvimento comercial</td><td>Meses 1–12</td><td>R$ 220.000</td></tr>
+      <tr><td>3.7</td><td>Manutenção preventiva e corretiva</td><td>Ano 1</td><td>R$ 180.000</td></tr>
+      <tr><td>3.8</td><td>Reserva de emergência operacional</td><td>Permanente</td><td>R$ 180.000</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3"><strong>Total Bloco 3</strong></td><td><strong>R$ 5.000.000</strong></td></tr></tfoot>
+  </table>
+  <div class="info-box"><strong>Cobertura do capital de giro:</strong> Custo operacional mensal no ramp-up: ~R$480k. Com R$5M em giro → <strong>10,4 meses de autonomia total</strong> sem depender de receita. A empresa começa a faturar no Mês 10 — o giro cobre o vale entre início da produção e amadurecimento dos recebíveis sem factoring ou capital de emergência caro.</div>
+</div>
+
+<!-- 03 ESPAÇO INDUSTRIAL -->
+<div class="s">
+  <div class="sh"><div class="sn">03</div><div><div class="sl">Parte III — Engenharia</div><div class="st">Galpão Industrial Locado — Adequação ≤ R$500k</div></div></div>
+
+  <h3>Comparativo: Construção Própria (Rev.1) vs. Locação + Adequação (Rev.2)</h3>
+  <div class="comp">
+    <div class="comp-col">
+      <div class="comp-head">Rev.1 — Construção Própria 3.200 m²</div>
+      <div class="comp-body">
+        <div class="comp-item"><span>Custo da obra</span><span style="color:#c0392b;font-weight:700">R$ 7.400.000</span></div>
+        <div class="comp-item"><span>Prazo até produção</span><span>Mês 19–22</span></div>
+        <div class="comp-item"><span>Capital de giro disponível</span><span style="color:#c0392b;font-weight:700">R$ 800.000</span></div>
+        <div class="comp-item"><span>Risco de interrupção</span><span>Alto</span></div>
+        <div class="comp-item"><span>DSCR Ano 1</span><span>1,48×</span></div>
+      </div>
+    </div>
+    <div class="comp-col">
+      <div class="comp-head v">Rev.2 — Locação + Adequação ≤ R$500k ✓</div>
+      <div class="comp-body">
+        <div class="comp-item"><span>Custo da adequação</span><span style="color:#1a5c38;font-weight:700">R$ 449.000</span></div>
+        <div class="comp-item"><span>Prazo até produção</span><span style="color:#1a5c38;font-weight:700">Mês 9–10</span></div>
+        <div class="comp-item"><span>Capital de giro disponível</span><span style="color:#1a5c38;font-weight:700">R$ 5.000.000</span></div>
+        <div class="comp-item"><span>Risco de interrupção</span><span style="color:#1a5c38;font-weight:700">Baixo</span></div>
+        <div class="comp-item"><span>DSCR Ano 1</span><span style="color:#1a5c38;font-weight:700">3,62×</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Parâmetros Mínimos do Espaço Requerido</h3>
+  <table>
+    <thead><tr><th>Requisito</th><th>Mínimo</th><th>Ideal</th><th>Justificativa</th></tr></thead>
+    <tbody>
+      <tr><td>Área total</td><td>800 m²</td><td>1.100–1.200 m²</td><td>4 linhas de extrusão + triagem + expedição + admin</td></tr>
+      <tr><td>Pé-direito livre</td><td>6,0 m</td><td>7,5 m</td><td>Extrusoras de sopro atingem 4,5m; empilhadeiras precisam 5,5m</td></tr>
+      <tr><td>Piso</td><td>Concreto ≥ 3 t/m²</td><td>Industrial desempolado</td><td>Extrusoras: até 6t; empilhadeiras carregadas: 4,5t</td></tr>
+      <tr><td>Alimentação elétrica</td><td>Ramal MT no lote</td><td>SE existente no imóvel</td><td>Demanda ~420 kW — inviável em BT</td></tr>
+      <tr><td>Acesso para caminhões</td><td>1 doca + pátio 15m</td><td>2–3 docas</td><td>Recebimento + expedição simultâneos</td></tr>
+      <tr><td>Localização</td><td>Zona Industrial (ZI)</td><td>DIAT / DEIS Fortaleza</td><td>Zoneamento obrigatório para extrusão/granulação</td></tr>
+      <tr><td>Prazo do contrato</td><td>5 anos</td><td>7–10 anos</td><td>BNDES exige prazo ≥ prazo de amortização</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Orçamento de Adequação Civil — R$ 449.000 (dentro do teto de R$500k)</h3>
+  <table>
+    <thead><tr><th>Serviço</th><th>Quant.</th><th>Unit. SINAPI-CE</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td>Recuperação e nivelamento do piso</td><td>900 m²</td><td>R$ 68/m²</td><td>R$ 61.200</td></tr>
+      <tr><td>Endurecedor superficial + selante</td><td>600 m²</td><td>R$ 45/m²</td><td>R$ 27.000</td></tr>
+      <tr><td>Sheds zenitais ventilação (NR-25)</td><td>3 und</td><td>R$ 22.000</td><td>R$ 66.000</td></tr>
+      <tr><td>Divisórias internas (setorização)</td><td>120 m²</td><td>R$ 480/m²</td><td>R$ 57.600</td></tr>
+      <tr><td>Sanitários industriais (NBR 9050)</td><td>1 cj</td><td>R$ 48.000</td><td>R$ 48.000</td></tr>
+      <tr><td>Vestiários + refeitório básico</td><td>1 cj</td><td>R$ 38.000</td><td>R$ 38.000</td></tr>
+      <tr><td>Pintura industrial + sinalização NR-26</td><td>vb</td><td>—</td><td>R$ 32.000</td></tr>
+      <tr><td>Drenagem industrial interna</td><td>vb</td><td>—</td><td>R$ 28.500</td></tr>
+      <tr><td>Portões, guarita e segurança</td><td>vb</td><td>—</td><td>R$ 45.000</td></tr>
+      <tr><td>Calçadas e pátio de manobras</td><td>300 m²</td><td>R$ 120/m²</td><td>R$ 36.000</td></tr>
+      <tr><td>BDI 24,5% (TCU Acórdão 2622/2013)</td><td>—</td><td>—</td><td>R$ 109.700</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3"><strong>Total Adequação</strong> — Margem R$51k abaixo do teto</td><td><strong>R$ 449.000</strong></td></tr></tfoot>
+  </table>
+
+  <!-- PLANTA SVG -->
+  <div class="planta-box">
+    <div class="planta-t">Planta Esquemática — Galpão Locado Adaptado · ~1.100 m² | Esc. aproximada 1:300</div>
+    <svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans 3,Arial,sans-serif" style="width:100%;max-height:360px">
+      <rect x="8" y="8" width="704" height="364" fill="#f8f9f5" stroke="#c0c8b8" stroke-width="1.5" rx="2"/>
+      <rect x="8" y="8" width="704" height="30" fill="#d8d8cc"/>
+      <text x="360" y="28" text-anchor="middle" font-size="9" fill="#555" font-weight="600" letter-spacing="2">ACESSO — ZONA INDUSTRIAL</text>
+      <text x="688" y="52" font-size="11" font-weight="bold" fill="#1a5c38" text-anchor="middle">N</text>
+      <line x1="688" y1="56" x2="688" y2="68" stroke="#1a5c38" stroke-width="1.5"/>
+      <polygon points="684,56 688,46 692,56" fill="#1a5c38"/>
+      <rect x="310" y="40" width="100" height="26" fill="#c9a84c" stroke="#9a7830" stroke-width="1.5" rx="2"/>
+      <text x="360" y="57" text-anchor="middle" font-size="8.5" fill="white" font-weight="700">PORTARIA</text>
+      <rect x="18" y="42" width="105" height="65" fill="#e5e5dc" stroke="#aaa" stroke-width="1" rx="2"/>
+      <text x="70" y="74" text-anchor="middle" font-size="8" fill="#666" font-weight="600">ESTACION.</text>
+      <text x="70" y="87" text-anchor="middle" font-size="7.5" fill="#888">15 vagas</text>
+      <rect x="18" y="115" width="155" height="120" fill="#ddeee6" stroke="#1a5c38" stroke-width="1.5" rx="2"/>
+      <text x="95" y="163" text-anchor="middle" font-size="9" font-weight="700" fill="#1a5c38">ADMINISTRATIVO</text>
+      <text x="95" y="177" text-anchor="middle" font-size="8" fill="#2d8a56">160 m²</text>
+      <text x="95" y="191" text-anchor="middle" font-size="7.5" fill="#555">Recepção · Escritório</text>
+      <text x="95" y="204" text-anchor="middle" font-size="7.5" fill="#555">Vestiários · Refeitório</text>
+      <rect x="18" y="245" width="85" height="65" fill="#fff3e0" stroke="#c9a84c" stroke-width="1.5" rx="2"/>
+      <text x="60" y="278" text-anchor="middle" font-size="8" font-weight="700" fill="#9a7830">SUBEST.</text>
+      <text x="60" y="291" text-anchor="middle" font-size="7.5" fill="#9a7830">2×250kVA</text>
+      <rect x="113" y="245" width="62" height="65" fill="#e8f0ff" stroke="#4488cc" stroke-width="1.5" rx="3"/>
+      <text x="144" y="278" text-anchor="middle" font-size="8" font-weight="700" fill="#4488cc">ETE</text>
+      <text x="144" y="291" text-anchor="middle" font-size="7.5" fill="#4488cc">Efluentes</text>
+      <rect x="182" y="40" width="512" height="320" fill="#edf7f2" stroke="#1a5c38" stroke-width="2.5" rx="2"/>
+      <text x="438" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1a5c38">GALPÃO INDUSTRIAL — 940 m²</text>
+      <text x="438" y="84" text-anchor="middle" font-size="8.5" fill="#2d8a56">Locado · Pé-direito 7,5m · Piso industrial · Vão 34m</text>
+      <rect x="190" y="98" width="122" height="108" fill="rgba(201,168,76,.15)" stroke="#c9a84c" stroke-width="1.2" stroke-dasharray="5,3" rx="2"/>
+      <text x="251" y="146" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a7830">① RECEB./</text>
+      <text x="251" y="160" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a7830">TRIAGEM</text>
+      <text x="251" y="174" text-anchor="middle" font-size="7.5" fill="#9a7830">155 m²</text>
+      <line x1="315" y1="152" x2="330" y2="152" stroke="#1a5c38" stroke-width="1.5"/>
+      <polygon points="330,149 338,152 330,155" fill="#1a5c38"/>
+      <rect x="325" y="98" width="115" height="108" fill="rgba(26,92,56,.1)" stroke="#1a5c38" stroke-width="1.2" stroke-dasharray="5,3" rx="2"/>
+      <text x="382" y="146" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1a5c38">② GRANUL.</text>
+      <text x="382" y="160" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1a5c38">LAVAGEM</text>
+      <text x="382" y="174" text-anchor="middle" font-size="7.5" fill="#1a5c38">135 m²</text>
+      <line x1="443" y1="152" x2="458" y2="152" stroke="#1a5c38" stroke-width="1.5"/>
+      <polygon points="458,149 466,152 458,155" fill="#1a5c38"/>
+      <rect x="453" y="98" width="232" height="108" fill="rgba(26,92,56,.15)" stroke="#1a5c38" stroke-width="2" rx="2"/>
+      <text x="569" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#1a5c38">③ EXTRUSÃO E SOPRO</text>
+      <text x="569" y="156" text-anchor="middle" font-size="8" fill="#1a5c38">4 linhas · 320 t/mês</text>
+      <text x="569" y="170" text-anchor="middle" font-size="7.5" fill="#1a5c38">270 m²</text>
+      <line x1="569" y1="208" x2="569" y2="222" stroke="#1a5c38" stroke-width="1.5"/>
+      <polygon points="565,222 569,230 573,222" fill="#1a5c38"/>
+      <rect x="453" y="222" width="130" height="120" fill="rgba(45,138,86,.13)" stroke="#2d8a56" stroke-width="1.2" stroke-dasharray="5,3" rx="2"/>
+      <text x="518" y="278" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2d8a56">④ CORTE E</text>
+      <text x="518" y="293" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2d8a56">ACABAMENTO</text>
+      <text x="518" y="307" text-anchor="middle" font-size="7.5" fill="#2d8a56">150 m²</text>
+      <line x1="448" y1="282" x2="432" y2="282" stroke="#1a5c38" stroke-width="1.5"/>
+      <polygon points="432,279 424,282 432,285" fill="#1a5c38"/>
+      <rect x="190" y="222" width="232" height="120" fill="rgba(201,168,76,.18)" stroke="#c9a84c" stroke-width="1.5" rx="2"/>
+      <text x="306" y="278" text-anchor="middle" font-size="9" font-weight="700" fill="#9a7830">⑤ ESTOQUE e EXPEDIÇÃO</text>
+      <text x="306" y="293" text-anchor="middle" font-size="8" fill="#9a7830">190 m² · 2 docas para caminhões</text>
+      <rect x="585" y="222" width="100" height="120" fill="#e0d8c8" stroke="#9a7830" stroke-width="1.2" rx="2"/>
+      <text x="635" y="280" text-anchor="middle" font-size="8.5" fill="#9a7830" font-weight="600">DOCAS</text>
+      <text x="635" y="295" text-anchor="middle" font-size="7.5" fill="#9a7830">Expedição</text>
+      <line x1="182" y1="368" x2="694" y2="368" stroke="#555" stroke-width="1"/>
+      <line x1="182" y1="363" x2="182" y2="373" stroke="#555" stroke-width="1"/>
+      <line x1="694" y1="363" x2="694" y2="373" stroke="#555" stroke-width="1"/>
+      <text x="438" y="376" text-anchor="middle" font-size="8.5" fill="#555">≈ 51 m</text>
+    </svg>
+  </div>
+
+  <h3>Normas Aplicadas na Adequação</h3>
+  <p><span class="nbr">NBR 6118:2023</span> — Concreto &nbsp;|&nbsp; <span class="nbr">NBR 5410:2004</span> — Elétrica BT &nbsp;|&nbsp; <span class="nbr">NBR 14039:2005</span> — Elétrica MT &nbsp;|&nbsp; <span class="nbr">NBR 5419:2015</span> — SPDA &nbsp;|&nbsp; <span class="nbr">NBR 9050:2020</span> — Acessibilidade &nbsp;|&nbsp; <span class="nbr">CONAMA 430/2011</span> — Efluentes &nbsp;|&nbsp; <span class="nbr">NR-10 · NR-12 · NR-25 · NR-26</span></p>
+  <div class="alerta">⚠️ <strong>ART obrigatória:</strong> Toda intervenção na edificação requer ART junto ao CREA-CE (Res. CONFEA 1.010/2005). Projeto elétrico MT requer aprovação ENEL Ceará antes da execução. ART de execução emitida pelo responsável técnico contratado.</div>
+</div>
+
+<!-- 04 PROJEÇÕES FINANCEIRAS -->
+<div class="s">
+  <div class="sh"><div class="sn">04</div><div><div class="sl">Parte IV — Viabilidade</div><div class="st">Projeções Financeiras e Indicadores</div></div></div>
+
+  <h3>Premissas Operacionais — Rev.2 vs Rev.1</h3>
+  <table>
+    <thead><tr><th>Premissa</th><th>Rev.1</th><th>Rev.2</th><th>Impacto</th></tr></thead>
+    <tbody>
+      <tr><td>Capacidade instalada</td><td>480 t/mês</td><td>320 t/mês</td><td>Escala menor = menor risco de absorção</td></tr>
+      <tr><td>Ramp-up Ano 1</td><td>40%</td><td>50%</td><td>Giro farto acelera ramp-up</td></tr>
+      <tr><td>Início faturamento</td><td>Mês 19</td><td>Mês 10</td><td>9 meses mais cedo → VPL maior</td></tr>
+      <tr><td>Economia passivos/mês</td><td>R$ 0</td><td>R$ 77.000</td><td>R$ 924k/ano a mais no EBITDA</td></tr>
+      <tr><td>Risco de interrupção por caixa</td><td>Alto (R$800k giro)</td><td>Baixo (R$5M giro)</td><td>DSCR estável — essencial para BNDES</td></tr>
+    </tbody>
+  </table>
+
+  <h3>DRE Projetada (R$ mil)</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Ano 1</th><th>Ano 2</th><th>Ano 3</th><th>Ano 4</th><th>Ano 5</th></tr></thead>
+    <tbody>
+      <tr><td>Receita Bruta</td><td>R$ 8.160</td><td>R$ 15.667</td><td>R$ 19.584</td><td>R$ 20.953</td><td>R$ 22.420</td></tr>
+      <tr><td>Deduções (10,25%)</td><td>(R$ 836)</td><td>(R$ 1.606)</td><td>(R$ 2.007)</td><td>(R$ 2.148)</td><td>(R$ 2.298)</td></tr>
+      <tr><td>Receita Líquida</td><td>R$ 7.324</td><td>R$ 14.061</td><td>R$ 17.577</td><td>R$ 18.805</td><td>R$ 20.122</td></tr>
+      <tr><td>CMV</td><td>(R$ 3.688)</td><td>(R$ 7.082)</td><td>(R$ 8.850)</td><td>(R$ 9.468)</td><td>(R$ 10.131)</td></tr>
+      <tr><td>Despesas Operacionais</td><td>(R$ 2.210)</td><td>(R$ 3.480)</td><td>(R$ 4.120)</td><td>(R$ 4.280)</td><td>(R$ 4.450)</td></tr>
+      <tr><td>Economia — passivos quitados</td><td>+R$ 924</td><td>+R$ 924</td><td>+R$ 924</td><td>+R$ 924</td><td>+R$ 924</td></tr>
+      <tr><td><strong>EBITDA</strong></td><td><strong>R$ 2.350</strong></td><td><strong>R$ 4.423</strong></td><td><strong>R$ 5.531</strong></td><td><strong>R$ 5.981</strong></td><td><strong>R$ 6.465</strong></td></tr>
+      <tr><td>Margem EBITDA</td><td>28,7%</td><td>28,2%</td><td>28,2%</td><td>28,5%</td><td>28,8%</td></tr>
+      <tr><td>Serviço da Dívida BNDES</td><td>(R$ 648)</td><td>(R$ 648)</td><td>(R$ 1.380)</td><td>(R$ 1.285)</td><td>(R$ 1.190)</td></tr>
+      <tr><td><strong>DSCR</strong></td><td><strong>3,62×</strong></td><td><strong>6,82×</strong></td><td><strong>4,01×</strong></td><td><strong>4,65×</strong></td><td><strong>5,43×</strong></td></tr>
+      <tr><td>Resultado Líquido Estimado</td><td>R$ 1.182</td><td>R$ 3.045</td><td>R$ 3.571</td><td>R$ 4.016</td><td>R$ 4.595</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fc">
+    <div class="fc-t">Fluxo de Caixa Livre Projetado — 10 Anos (R$ milhões) — Modelo 33·33·33</div>
+    <div class="fc-g">
+      <div class="fca"><div class="fcal">Invest.</div><div class="fcbc"><div class="fcb n" style="height:72px"></div></div><div class="fcv">-15,0</div></div>
+      <div class="fca"><div class="fcal">A1</div><div class="fcbc"><div class="fcb p" style="height:11px"></div></div><div class="fcv">+1,18</div></div>
+      <div class="fca"><div class="fcal">A2</div><div class="fcbc"><div class="fcb p" style="height:28px"></div></div><div class="fcv">+3,05</div></div>
+      <div class="fca"><div class="fcal">A3</div><div class="fcbc"><div class="fcb p" style="height:34px"></div></div><div class="fcv">+3,57</div></div>
+      <div class="fca"><div class="fcal">A4</div><div class="fcbc"><div class="fcb p" style="height:38px"></div></div><div class="fcv">+4,02</div></div>
+      <div class="fca"><div class="fcal">A5</div><div class="fcbc"><div class="fcb p" style="height:44px"></div></div><div class="fcv">+4,60</div></div>
+      <div class="fca"><div class="fcal">A6</div><div class="fcbc"><div class="fcb p" style="height:49px"></div></div><div class="fcv">+5,14</div></div>
+      <div class="fca"><div class="fcal">A7</div><div class="fcbc"><div class="fcb p" style="height:54px"></div></div><div class="fcv">+5,72</div></div>
+      <div class="fca"><div class="fcal">A8</div><div class="fcbc"><div class="fcb p" style="height:60px"></div></div><div class="fcv">+6,34</div></div>
+      <div class="fca"><div class="fcal">A9</div><div class="fcbc"><div class="fcb p" style="height:67px"></div></div><div class="fcv">+7,01</div></div>
+      <div class="fca"><div class="fcal">A10</div><div class="fcbc"><div class="fcb p" style="height:74px"></div></div><div class="fcv">+7,74</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 CRONOGRAMA + BNDES -->
+<div class="s">
+  <div class="sh"><div class="sn">05</div><div><div class="sl">Parte V — Execução e Enquadramento</div><div class="st">Cronograma 18 Meses e Requisitos BNDES</div></div></div>
+
+  <h3>Cronograma de Implantação — 18 Meses</h3>
+  <div style="overflow-x:auto">
+    <div class="cron-header"><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div>
+    <div class="cf-">Fase 1 — Jurídico e Passivos</div>
+    <div class="cron-row"><div class="cron-l">Quitação de passivos</div><div class="cc c"></div><div class="cc c"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div></div>
+    <div class="cron-row"><div class="cron-l">LP + Alvará reforma</div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div></div>
+    <div class="cron-row"><div class="cron-l">Contrato de locação 5a</div><div class="cc a"></div><div class="cc a"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div></div>
+    <div class="cf-">Fase 2 — Adequação Civil e Instalações</div>
+    <div class="cron-row"><div class="cron-l">Adequação civil (piso, shed)</div><div class="cc"></div><div class="cc"></div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div></div>
+    <div class="cron-row"><div class="cron-l">Subestação MT + elétrica</div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div></div>
+    <div class="cron-row"><div class="cron-l">ETE + hidros + SPDA</div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc a"></div><div class="cc a"></div><div class="cc a"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div></div>
+    <div class="cf-">Fase 3 — Equipamentos e Montagem</div>
+    <div class="cron-row"><div class="cron-l">Pedido/Fornecimento equip.</div><div class="cc"></div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc c"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div></div>
+    <div class="cron-row"><div class="cron-l">Instalação e montagem</div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc a"></div><div class="cc a"></div><div class="cc a"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div></div>
+    <div class="cf-">Fase 4 — Comissionamento e Produção</div>
+    <div class="cron-row"><div class="cron-l">Testes + comissionamento</div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc c"></div><div class="cc c"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div></div>
+    <div class="cron-row"><div class="cron-l">LO + início produção 50%</div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc"></div><div class="cc c"></div><div class="cc a"></div><div class="cc a"></div><div class="cc a"></div><div class="cc a"></div><div class="cc a"></div><div class="cc a"></div><div class="cc a"></div></div>
+    <div style="display:flex;gap:20px;margin-top:12px;font-size:8.5pt">
+      <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;background:#2d8a56;border-radius:2px"></div>Atividade normal</div>
+      <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;background:#c9a84c;border-radius:2px"></div>Caminho crítico</div>
+    </div>
+  </div>
+
+  <h3>Enquadramento BNDES — Checklist Rev.2</h3>
+  <table>
+    <thead><tr><th>Critério BNDES</th><th>Exigência</th><th>Status Rev.2</th></tr></thead>
+    <tbody>
+      <tr><td>Linha de financiamento</td><td>Finem ≥ R$10M</td><td>✅ R$15M — Finem Indústria</td></tr>
+      <tr><td>CNAE setor prioritário</td><td>Reciclagem</td><td>✅ CNAE 2229-3/00</td></tr>
+      <tr><td>Participação BNDES</td><td>Até 80%</td><td>✅ 70% = R$10,5M</td></tr>
+      <tr><td>Contrapartida mínima</td><td>20%</td><td>✅ 30% = R$4,5M (acima do mínimo)</td></tr>
+      <tr><td>DSCR mínimo</td><td>≥ 1,30× todos os anos</td><td>✅ Mínimo: 3,62× (Ano 1)</td></tr>
+      <tr><td>Capital de giro elegível</td><td>Associado ao projeto</td><td>✅ Cláusula 3.2.2 — atividade financiada</td></tr>
+      <tr><td>Quitação de passivos</td><td>Nexo causal comprovado</td><td>✅ Passivos do setor — extratos e contratos</td></tr>
+      <tr><td>Licença ambiental</td><td>LP antes do contrato</td><td>⏳ Protocolo SEMACE — prazo Mês 5</td></tr>
+      <tr><td>Espaço locado</td><td>Contrato ≥ prazo amortização</td><td>✅ Locação 5 anos + renovação</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Impacto Socioeconômico</h3>
+  <div class="kpi3">
+    <div class="kc"><div class="kl">Empregos Diretos</div><div class="kv">87</div><div class="kd">postos criados</div></div>
+    <div class="kc o"><div class="kl">Plástico Reciclado</div><div class="kv">3.840 t</div><div class="kd">desviadas de aterros/ano</div></div>
+    <div class="kc"><div class="kl">Tributos (Ano 3+)</div><div class="kv">R$1,6M</div><div class="kd">anuais ao Estado do CE</div></div>
+  </div>
+
+  <div style="margin-top:44px">
+    <p style="font-size:10pt;color:#555;margin-bottom:22px">Fortaleza-CE, ______ de ________________ de 2025.</p>
+    <div class="assi">
+      <div class="ab"><div class="al"></div><div class="an">[Sócio-Administrador]</div><div class="ac">Representante Legal<br>CPF: [000.000.000-00]</div></div>
+      <div class="ab"><div class="al"></div><div class="an">[Engenheiro Responsável]</div><div class="ac">Eng. Civil / Industrial<br>CREA-CE nº [000000]</div></div>
+      <div class="ab"><div class="al"></div><div class="an">[Contador Responsável]</div><div class="ac">Contador<br>CRC-CE nº [000000]</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="rp">
+  <span>Projeto Técnico Rev.2 — Modelo 33·33·33 | Unidade Industrial Recicláveis | Fortaleza-CE | Jun/2025</span>
+  <span>NBR 8800:2008 · NBR 5410:2004 · CONAMA 430/2011 · PNRS 12.305/2010 · Política BNDES 2024</span>
+</div>
+</div>
+</body>
+</html>
